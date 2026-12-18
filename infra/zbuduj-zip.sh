@@ -12,7 +12,7 @@ git ls-files --cached --others --exclude-standard -- web \
   | while read -r f; do [ -f "$f" ] && echo "$f"; done \
   | tar -cf - -T - | tar -xf - -C "$BUILD"
 mkdir -p "$BUILD/web/resources/contracts"
-cp contracts/job.schema.json "$BUILD/web/resources/contracts/"
+cp contracts/*.schema.json "$BUILD/web/resources/contracts/"
 
 cd "$BUILD/web"
 composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress --quiet

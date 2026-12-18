@@ -24,6 +24,8 @@ SESSION_DRIVER=file
 SESSION_SECURE_COOKIE=true
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
+# Empty = the worker API refuses everything. Set together with the worker (stage 5).
+WORKER_SECRET=
 ENV
 cp infra/sprawdzenia/getspace.php "$STAGE/public/sprawdz-getspace.php"
 

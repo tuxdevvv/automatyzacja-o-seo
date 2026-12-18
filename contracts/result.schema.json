@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kopalnia-stron:contracts:result",
+  "title": "Wynik zadania od workera",
+  "description": "Treść POST /api/worker/tasks/{id}/result. 'attempt' musi zgadzać się z bieżącą dzierżawą, inaczej panel odrzuca spóźniony wynik.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["attempt", "status", "data", "error"],
+  "properties": {
+    "attempt": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "status": { "enum": ["done", "failed"] },
+    "data": { "type": "object" },
+    "error": { "type": ["string", "null"], "maxLength": 500 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "done" } } },
+      "then": { "properties": { "error": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "failed" } } },
+      "then": { "properties": { "data": { "maxProperties": 0 }, "error": { "type": "string", "minLength": 1 } } }
+    }
+  ],
+  "$defs": {
+    "site.check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wp_version"],
+      "properties": { "wp_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" } }
+    }
+  }
+}

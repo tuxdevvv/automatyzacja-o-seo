@@ -1,0 +1,35 @@
+{
+  "description": "Shared HMAC test vectors, see signing.md",
+  "vectors": [
+    {
+      "name": "lease, empty body",
+      "secret": "test-secret-only-for-vectors-0123456789abcdef",
+      "timestamp": "1766088000",
+      "nonce": "0b8f5c2e-6a1d-4e3f-9c7b-2d4e6f8a1b3c",
+      "method": "POST",
+      "path": "/api/worker/lease",
+      "body": "",
+      "signature": "619d9a43eb0d83678c81644192e2a10bd8d4d33e9c7fb64870ce7fb1c0960533"
+    },
+    {
+      "name": "result, JSON body",
+      "secret": "test-secret-only-for-vectors-0123456789abcdef",
+      "timestamp": "1766088000",
+      "nonce": "0b8f5c2e-6a1d-4e3f-9c7b-2d4e6f8a1b3c",
+      "method": "POST",
+      "path": "/api/worker/tasks/3f1c2a9e-8b4d-4c6e-9f10-2a7b5c8d9e01/result",
+      "body": "{\"attempt\":1,\"status\":\"done\",\"data\":{\"wp_version\":\"7.2\"},\"error\":null}",
+      "signature": "52068a3b0ff75ec8a454ca08e718a6c3b2c4fd767591c33e69d472a8d4b1dfda"
+    },
+    {
+      "name": "heartbeat, Polish characters",
+      "secret": "test-secret-only-for-vectors-0123456789abcdef",
+      "timestamp": "1766088000",
+      "nonce": "0b8f5c2e-6a1d-4e3f-9c7b-2d4e6f8a1b3c",
+      "method": "POST",
+      "path": "/api/worker/heartbeat",
+      "body": "{\"version\":\"0.1.0\",\"note\":\"zażółć gęślą jaźń\"}",
+      "signature": "f65165ae419c0c716296c1f5e7d0af300b67060cfa8bacfeb4134d5f15790228"
+    }
+  ]
+}

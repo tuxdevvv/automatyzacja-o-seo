@@ -18,7 +18,7 @@ forbid "$OURS" '^tests/|^phpunit\.xml$'
 forbid "$ALL" '(^|/)node_modules/|(^|/)\.git/'
 forbid "$ALL" '^vendor/(phpunit|mockery|fakerphp|nunomaduro/collision)/'
 
-for required in artisan public/index.php vendor/autoload.php resources/contracts/job.schema.json; do
+for required in artisan public/index.php vendor/autoload.php resources/contracts/job.schema.json resources/contracts/result.schema.json; do
   printf '%s\n' "$ALL" | grep -qx "$required" || { echo "BRAK: $required"; FAIL=1; }
 done
 
