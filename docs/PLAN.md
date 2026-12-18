@@ -1,0 +1,44 @@
+# Automatyzacja SEO: plan w 20 małych etapach
+
+**Zasada:** jeden etap = jedna sesja lub kilka, testy z wklejonym wynikiem, przegląd kodu, tag `etap-N`. Następny etap rusza dopiero po zaliczonej bramce. Do etapu 15 nic nie zapisuje na stronach klientów.
+
+**Zmiana względem Twojego opisu:** masz już Panel Kopalni Stron (klienci, umowy, faktury). Nie buduję tego drugi raz: on zostaje źródłem umów i płatności, a nowy panel na Getspace dostaje tylko ankiety, propozycje, akceptacje i raporty.
+
+## A. Sprawdzenie i szkielet
+1. **Weryfikacje:** Getspace (PHP 8.3, rozszerzenia, limit plików, cron) i testowe konto cyber_Folks RUN (SSH, rsync, WP-CLI). Bramka: każdy punkt ma „tak/nie”, wybrane Laravel albo Slim.
+2. **Repo i narzędzia:** `/web`, `/worker`, `/contracts`, `/infra`, blokady sekretów. Bramka: `make test` i `make zip` działają w kontenerach.
+3. **Fałszywy hosting:** lokalny WordPress z SSH i strona statyczna. Bramka: test loguje się kluczem i czyta wersję WordPressa.
+4. **Podpisane API i kolejka zadań.** Bramka: zły podpis, stary czas i powtórka są odrzucane; przerwane zadanie wraca do kolejki.
+5. **Cała ścieżka na żywo, tylko odczyt:** panel → worker → SSH → panel. Bramka: 24 h odpytywania bez blokady Getspace.
+
+## B. Bezpieczeństwo i klient
+6. **Logowanie i role:** 2FA admina, limity prób, sesje. Bramka: testy logowania i CSRF.
+7. **Izolacja klientów i dziennik zdarzeń.** Bramka: na każdej trasie klient A dostaje odmowę do danych klienta B.
+8. **Kopie i alarmy.** Bramka: baza odtworzona z kopii, alarm po 15 min ciszy workera.
+9. **Ankieta i fakty klienta**, z listą „czego nie pisać”. Bramka: każda zmiana tworzy nową wersję faktów.
+
+## C. Skan i AI
+10. **Skaner:** powolny, własny User-Agent. Bramka: wykrywa dokładnie błędy wstawione w stronę testową.
+11. **Priorytety i „kluczowe problemy”.** Bramka: zero fałszywych krytycznych na Twoich stronach.
+12. **Pisanie treści przez AI**, tylko z faktów. Bramka: brak danych daje `[[BRAK]]`, nie zgadywanie.
+13. **Weryfikacja faktów**, osobny przebieg i reguły w kodzie. Bramka: wszystkie pułapki wyłapane.
+
+## D. Zmiany na stronach
+14. **Podgląd przed/po i akceptacja:** najpierw Ty, potem klient. Bramka: zmiana treści unieważnia zgodę.
+15. **Kopia i cofanie**, najpierw na fałszywym hostingu. Bramka: celowo zepsuta zmiana cofa się sama.
+16. **Publikacja na koncie testowym cyber_Folks.** Bramka: 10 udanych publikacji i 3 udane cofnięcia.
+
+## E. Raporty i start
+17. **Search Console.** Bramka: liczby zgodne z GSC.
+18. **Raport miesięczny:** liczby wstawia kod, AI tylko komentuje. Bramka: zatwierdzasz raport dla własnej strony.
+19. **Połączenie z Panelem Kopalni Stron** i dopracowanie wyglądu (360 px i 2560 px). Bramka: 7 dni zgodnych danych.
+20. **Pilot z jednym klientem**, 4–6 tygodni. Bramka: brak incydentów albo cofnięcie poniżej 15 min.
+
+## Decyzje (18.12.2026)
+- Plan zatwierdzony przez właściciela. Repozytorium publiczne (decyzja właściciela): bez sekretów, danych klientów i adresów serwerów.
+- Na razie budowa tylko lokalnie. Etapy 1, 5 i 16 (żywe hostingi) są odłożone, a ich bramki pozostają otwarte.
+- Do prawnika: informacja o AI w umowie, RODO, regulamin panelu. Do księgowego: forma firmy. Termin: przed etapem 20.
+- Pilot: klient do wyboru, po sprawdzeniu pakietu i za jego zgodą. Wcześniej nic nie łączy się z hostingiem klienta.
+
+## Stan
+- Etap 1: część bez dostępu do hostingów gotowa (`WERYFIKACJE.md`), reszta odłożona.
