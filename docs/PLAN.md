@@ -40,7 +40,9 @@
 - Do prawnika: informacja o AI w umowie, RODO, regulamin panelu. Do księgowego: forma firmy. Termin: przed etapem 20.
 - Pilot: klient do wyboru, po sprawdzeniu pakietu i za jego zgodą. Wcześniej nic nie łączy się z hostingiem klienta.
 
+- 19.12.2026: decyzje techniczne (silniki, biblioteki, architektura) podejmuje Claude i zapisuje je tutaj z uzasadnieniem. Właściciel wykonuje kroki na serwerach i zgłasza, co mu się nie podoba lub czego brakuje.
+
 ## Stan
 - Etap 1: część bez dostępu do hostingów gotowa (`WERYFIKACJE.md`), reszta odłożona.
 - Etap 2: zaliczony 18.12.2026. Laravel 13.48 w `web/`, worker w `worker/`, kontrakt zadania `contracts/job.schema.json` (jeden typ: `site.check`) walidowany tymi samymi przykładami w PHP i Pythonie. `make test` w kontenerach (PHP 8.3 na Ubuntu 24.04, Python 3.13): 8 + 7 testów zielonych; `make audit` bez podatności; `make zip` buduje `dist/panel.zip` bez `.env`, testów i narzędzi deweloperskich, a podrzucony `.env` i klucz `.pem` są odrzucane. Blokady Claude Code w `.claude/settings.json`. Odłożone: Stop hook z szybkimi testami (wróci, gdy testy będą dłuższe), wybór Laravel/Slim nadal czeka na wynik z Getspace (rozstrzygnięty 19.12.2026: Laravel).
-- Etap 3: w toku. Gotowe: obraz fałszywego hostingu (`infra/fake-hosting/`, SSH 222 tylko na klucz, WordPress 7.2, WP-CLI 3.0.1), moduł `worker/src/worker/ssh.py` i jego testy jednostkowe (20 zielonych). Test integracyjny (`make test-integration`) napisany, jeszcze nie uruchomiony: bramka otwarta.
+- Etap 3: zaliczony 19.12.2026. Fałszywy hosting na wzór cyber_Folks (`infra/fake-hosting/`: SSH na porcie 222 tylko na klucz, `domains/<domena>/public_html`, WordPress 7.2, WP-CLI 3.0.1, rsync, mysqldump, MariaDB w osobnym kontenerze). Moduł `worker/src/worker/ssh.py`: logowanie wyłącznie kluczem, odcisk serwera musi się zgadzać z zapisanym, komendy tylko ze stałych wzorów. `make test-integration`: 4 zielone (odczyt wersji WordPressa = 7.2; obcy odcisk serwera odrzucony; nieznany klucz odrzucony; brak strony zgłoszony, bez awarii). `make test` 8 + 20 zielonych. `make audit` wyłapał 2 podatności w asyncssh 2.22.0, podniesione do 2.24.2, teraz czysto.
