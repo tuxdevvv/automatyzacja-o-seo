@@ -7,12 +7,16 @@
 - **cyber_Folks:** SSH od pakietu RUN wzwyż, port 222, I/O 10 MB/s, `exec` w PHP na żądanie.
 - **cyber_Folks RUN w praktyce** (notatki z wcześniejszego wdrożenia, bez nowego łączenia): logowanie kluczem i `rsync` działają. Jedyny klucz na tym komputerze to ed25519, więc ten typ najpewniej jest przyjmowany.
 
-## Czeka na sprawdzenie: Getspace
-- [ ] wersja PHP, rozszerzenia, Argon2id, limity: `infra/sprawdzenia/getspace.php`
-- [ ] obecna liczba plików na koncie i limit planu
-- [ ] folder strony dla `panel.kopalniastron.pl` poza `public_html`; jeśli nie: cienki `index.php`
-- [ ] PHP w cronie i wersja bazy
-- [ ] rozpakowanie dużego zipa w File Managerze
+## Getspace: sprawdzone 19.12.2026 (`sprawdz-getspace.php` na `panel.kopalniastron.pl`)
+- [x] **PHP 8.3.38 na LiteSpeed.** Wszystkie wymagane rozszerzenia są (ctype, curl, dom, fileinfo, filter, gd, iconv, intl, mbstring, openssl, pdo_mysql, session, sodium, tokenizer, xml, zip). **Argon2id: tak.**
+- [x] **`proc_open` i `exec` wyłączone.** Panel nie uruchamia żadnych komend systemowych: wszystko, co ich wymaga, robi worker. Nie używać `runInBackground()` w harmonogramie Laravela.
+- [x] `symlink`: tak; `mail`: tak; `open_basedir` ustawione (aplikacja w `../panel` działa, więc jest w dozwolonych ścieżkach).
+- [x] Limity: `memory_limit` 768M, `max_execution_time` 30 s, `upload_max_filesize` 64M, `post_max_size` 128M. Każde żądanie panelu musi się zmieścić w 30 s, więc nic ciężkiego w żądaniu WWW.
+- [x] Zapis poza folderem publicznym: tak (`storage/` w `../panel`).
+- [x] Subdomena ma własny folder `domains/panel.kopalniastron.pl/` z `public_html/`. Rozwiązanie: aplikacja w `panel/`, w `public_html/` cienki `index.php` (`infra/getspace/index.php`). Strona startowa, `/up` działają.
+- [x] Rozpakowanie zipa 27 MB / ~15 tys. plików w File Managerze: działa.
+- [ ] obecna liczba plików na koncie i limit planu (DirectAdmin → statystyki)
+- [ ] PHP w cronie (czy CLI też ma wyłączone `exec`) i wersja MySQL/MariaDB
 
 ## Czeka na sprawdzenie: cyber_Folks (konto testowe, nigdy konto klienta)
 - [ ] `infra/sprawdzenia/cyberfolks.sh`: rsync, git, wp, mysqldump, wersje PHP
@@ -24,4 +28,4 @@
 - Konto serwisowe w Search Console: etap 17.
 
 ## Decyzja
-Wstępnie **Laravel**. Ostatecznie po wyniku z Getspace; plan B to Slim.
+**Laravel** (19.12.2026): działa na Getspace bez konsoli. Slim odpada.
