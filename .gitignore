@@ -8,3 +8,4 @@ __pycache__/
 *.zip
 *sync-conflict*
 dist/
+infra/fake-hosting/runtime/

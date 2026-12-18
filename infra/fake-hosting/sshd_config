@@ -1,0 +1,7 @@
+Port 222
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+AllowUsers testklient
+MaxAuthTries 3

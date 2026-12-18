@@ -10,3 +10,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["integration: needs the fake hosting from infra/ (make test-integration)"]
+addopts = "-m 'not integration'"
+filterwarnings = ["ignore::DeprecationWarning:asyncssh", "ignore:DSA is deprecated"]
