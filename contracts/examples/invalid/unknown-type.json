@@ -1,0 +1,8 @@
+{
+  "id": "3f1c2a9e-8b4d-4c6e-9f10-2a7b5c8d9e01",
+  "type": "shell.exec",
+  "site_alias": "test-wordpress",
+  "attempt": 1,
+  "created_at": "2026-12-18T20:00:00Z",
+  "payload": {}
+}

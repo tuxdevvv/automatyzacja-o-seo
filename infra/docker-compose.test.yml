@@ -1,0 +1,10 @@
+# Test containers. The repo is mounted, nothing is baked into the images except tools.
+services:
+  php:
+    build: { context: .., dockerfile: infra/docker/php.Dockerfile }
+    volumes: [ "..:/repo" ]
+    environment: { COMPOSER_ALLOW_SUPERUSER: "1" }  # throwaway test container
+  worker:
+    build: { context: .., dockerfile: infra/docker/worker.Dockerfile }
+    volumes: [ "..:/repo" ]
+    environment: { CONTRACTS_DIR: /repo/contracts }

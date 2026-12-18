@@ -42,3 +42,4 @@
 
 ## Stan
 - Etap 1: część bez dostępu do hostingów gotowa (`WERYFIKACJE.md`), reszta odłożona.
+- Etap 2: zaliczony 18.12.2026. Laravel 13.48 w `web/`, worker w `worker/`, kontrakt zadania `contracts/job.schema.json` (jeden typ: `site.check`) walidowany tymi samymi przykładami w PHP i Pythonie. `make test` w kontenerach (PHP 8.3 na Ubuntu 24.04, Python 3.13): 8 + 7 testów zielonych; `make audit` bez podatności; `make zip` buduje `dist/panel.zip` bez `.env`, testów i narzędzi deweloperskich, a podrzucony `.env` i klucz `.pem` są odrzucane. Blokady Claude Code w `.claude/settings.json`. Odłożone: Stop hook z szybkimi testami (wróci, gdy testy będą dłuższe), wybór Laravel/Slim nadal czeka na wynik z Getspace.

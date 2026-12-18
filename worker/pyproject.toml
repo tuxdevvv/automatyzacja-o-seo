@@ -1,0 +1,12 @@
+[project]
+name = "kopalnia-worker"
+version = "0.1.0"
+description = "Worker na serwerze domowym: pobiera zadania z panelu i je wykonuje."
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
