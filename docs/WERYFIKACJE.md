@@ -15,8 +15,10 @@
 - [x] Zapis poza folderem publicznym: tak (`storage/` w `../panel`).
 - [x] Subdomena ma własny folder `domains/panel.kopalniastron.pl/` z `public_html/`. Rozwiązanie: aplikacja w `panel/`, w `public_html/` cienki `index.php` (`infra/getspace/index.php`). Strona startowa, `/up` działają.
 - [x] Rozpakowanie zipa 27 MB / ~15 tys. plików w File Managerze: działa.
-- [ ] obecna liczba plików na koncie i limit planu (DirectAdmin → statystyki)
-- [ ] PHP w cronie (czy CLI też ma wyłączone `exec`) i wersja MySQL/MariaDB
+- [x] **I-węzły: 63 499 zajęte** (razem z panelem, ~15 tys.). Panel DirectAdmin nie pokazuje limitu; regulamin: 100 000 lub 200 000. Przy 100 000 zapas to ~36 tys.: aktualizacja panelu musi podmieniać pliki, a nie trzymać drugiej kopii obok. Do potwierdzenia: limit Twojego planu (faktura/opis pakietu).
+- [x] **Baza: MariaDB 10.6.28**, tryb SQL ze `STRICT_TRANS_TABLES`, połączenie przez `localhost`. Testy panelu z bazą mają chodzić na `mariadb:10.6`, nie na nowszej.
+- [x] Dysk, transfer, liczba baz, maile: bez ograniczeń.
+- [ ] PHP w cronie (czy CLI też ma wyłączone `exec`): sprawdzimy przy etapie z harmonogramem.
 
 ## Czeka na sprawdzenie: cyber_Folks (konto testowe, nigdy konto klienta)
 - [ ] `infra/sprawdzenia/cyberfolks.sh`: rsync, git, wp, mysqldump, wersje PHP
