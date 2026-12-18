@@ -29,4 +29,13 @@ cp infra/sprawdzenia/getspace.php "$STAGE/public/sprawdz-getspace.php"
 
 cp dist/panel.zip dist/panel-getspace.zip
 (cd "$STAGE" && zip -q "$ROOT/dist/panel-getspace.zip" .env public/sprawdz-getspace.php)
+# Contents for public_html when the document root cannot point at panel/public.
+WEB=$(mktemp -d)
+cp web/public/.htaccess web/public/favicon.ico web/public/robots.txt "$WEB/"
+cp infra/getspace/index.php "$WEB/index.php"
+cp infra/sprawdzenia/getspace.php "$WEB/sprawdz-getspace.php"
+rm -f dist/public_html-getspace.zip
+(cd "$WEB" && zip -q "$ROOT/dist/public_html-getspace.zip" .htaccess favicon.ico robots.txt index.php sprawdz-getspace.php)
+rm -rf "$WEB"
+echo "Do public_html: dist/public_html-getspace.zip"
 echo "Gotowe do wgrania: dist/panel-getspace.zip (zawiera klucz APP_KEY - nie udostepniaj)"
