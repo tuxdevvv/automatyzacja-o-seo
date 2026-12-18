@@ -7,6 +7,7 @@ help:
 	@echo "make test-local  te same testy bez Dockera (szybciej)"
 	@echo "make test-integration  worker kontra falszywy hosting (SSH, WordPress)"
 	@echo "make audit       znane podatnosci w zaleznosciach PHP i Pythona"
+	@echo "make getspace    paczka do recznego wgrania na Getspace (z .env)"
 	@echo "make zip         paczka panelu do wgrania na Getspace + kontrola zawartosci"
 
 test: test-php test-worker
@@ -37,4 +38,7 @@ zip:
 	sh infra/zbuduj-zip.sh
 	sh infra/sprawdz-zip.sh dist/panel.zip
 
-.PHONY: help test test-php test-worker test-integration test-local audit zip
+getspace:
+	sh infra/zbuduj-getspace.sh
+
+.PHONY: help test test-php test-worker test-integration test-local audit zip getspace

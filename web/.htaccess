@@ -1,0 +1,7 @@
+# Fallback when the subdomain's document root cannot point at public/:
+# every request goes to public/, so config files are never served.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+RedirectMatch 404 /\.
