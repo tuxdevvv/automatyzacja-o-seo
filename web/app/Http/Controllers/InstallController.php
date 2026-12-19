@@ -28,7 +28,7 @@ class InstallController
             $dbError = null;
         } catch (Throwable $e) {
             $dbOk = false;
-            $dbError = class_basename($e);
+            $dbError = self::describeDbError($e);
         }
         $migrated = $dbOk && Schema::hasTable('migrations');
         $pending = [];
@@ -75,5 +75,32 @@ class InstallController
     {
         $expected = (string) config('panel.install_token');
         abort_unless(strlen($expected) >= 32 && hash_equals($expected, $token), 404);
+    }
+
+    /**
+     * Owner-facing hint for a failed connection. Never includes the password.
+     */
+    public static function describeDbError(Throwable $e): string
+    {
+        $message = $e->getMessage();
+        $config = config('database.connections.'.config('database.default'));
+        $hints = [
+            '1045' => 'zły użytkownik albo hasło',
+            '1044' => 'użytkownik nie ma dostępu do tej bazy',
+            '1049' => 'nie ma bazy o takiej nazwie',
+            '2002' => 'serwer bazy nie odpowiada (sprawdź DB_HOST=localhost)',
+        ];
+        $hint = 'nieznany błąd';
+        foreach ($hints as $code => $text) {
+            if (str_contains($message, '['.$code.']') || str_contains($message, ' '.$code.' ')) {
+                $hint = $text.' (kod '.$code.')';
+                break;
+            }
+        }
+        if (($config['database'] ?? '') === '' || ($config['username'] ?? '') === '') {
+            $hint = 'pusta nazwa bazy albo użytkownika w .env';
+        }
+
+        return sprintf('%s; baza: „%s”, użytkownik: „%s”', $hint, $config['database'] ?? '', $config['username'] ?? '');
     }
 }

@@ -60,4 +60,16 @@ class InstallTest extends TestCase
 
         $this->get("/instalacja/{$this->token}")->assertOk()->assertSee('Do wykonania: 1')->assertDontSee('Krok 2');
     }
+
+    public function test_database_error_names_the_cause_without_password(): void
+    {
+        config(['database.connections.'.config('database.default').'.database' => 'x_db',
+            'database.connections.'.config('database.default').'.username' => 'x_user']);
+        $error = new \PDOException("SQLSTATE[HY000] [1045] Access denied for user 'x_user'@'localhost' (using password: YES)");
+
+        $text = \App\Http\Controllers\InstallController::describeDbError($error);
+
+        $this->assertStringContainsString('zły użytkownik albo hasło (kod 1045)', $text);
+        $this->assertStringContainsString('x_user', $text);
+    }
 }
