@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // "2 minuty temu" instead of "2 minutes ago".
+        \Illuminate\Support\Carbon::setLocale(config('app.locale'));
     }
 }

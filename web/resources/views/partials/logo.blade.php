@@ -1,0 +1,1 @@
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22 L11 8 L16 17 L19 12 L24 22 Z" fill="none" stroke="{{ $color ?? '#82B0DB' }}" stroke-width="2.2" stroke-linejoin="round"/></svg>

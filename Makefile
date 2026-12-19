@@ -8,7 +8,8 @@ help:
 	@echo "make test-integration  worker kontra falszywy hosting (SSH, WordPress)"
 	@echo "make test-e2e    panel -> worker -> SSH -> panel, wszystko w kontenerach"
 	@echo "make audit       znane podatnosci w zaleznosciach PHP i Pythona"
-	@echo "make getspace    paczka do recznego wgrania na Getspace (z .env)"
+	@echo "make getspace    aktualizacja panelu na Getspace (bez .env)"
+	@echo "make getspace-install  pierwsza instalacja na Getspace (z nowym .env)"
 	@echo "make zip         paczka panelu do wgrania na Getspace + kontrola zawartosci"
 
 test: test-php test-worker
@@ -47,6 +48,9 @@ zip:
 	sh infra/sprawdz-zip.sh dist/panel.zip
 
 getspace:
-	sh infra/zbuduj-getspace.sh
+	sh infra/zbuduj-getspace.sh update
 
-.PHONY: help test test-php test-worker test-integration test-e2e test-local audit zip getspace
+getspace-install:
+	sh infra/zbuduj-getspace.sh install
+
+.PHONY: help test test-php test-worker test-integration test-e2e test-local audit zip getspace getspace-install

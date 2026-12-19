@@ -10,7 +10,7 @@ wspólne kontrakty JSON w `contracts/`, Docker i skrypty w `infra/`. Plan i stan
 - `make test-local` – szybkie testy bez Dockera (panel na SQLite)
 - `make audit` – `composer audit` + `pip-audit`, oba muszą zwrócić 0
 - `make zip` – paczka panelu `dist/panel.zip` i jej kontrola
-- `make getspace` – paczka do ręcznego wgrania na Getspace (z `.env`, nie commitować)
+- `make getspace` – paczki aktualizacji na Getspace (bez `.env`); `make getspace-install` – pierwsza instalacja (z `.env`, nie commitować). Kroki: `docs/WDROZENIE.md`
 
 ## Zasady pracy
 - Etap kończy się wklejonym wynikiem komendy bramki, nie zdaniem „testy przechodzą”.
