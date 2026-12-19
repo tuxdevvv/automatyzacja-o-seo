@@ -23,6 +23,8 @@ class DashboardController
             'queued' => WorkerTask::whereIn('status', ['queued', 'leased'])->count(),
             'failed24h' => WorkerTask::where('status', 'failed')->where('updated_at', '>', now()->subDay())->count(),
             'tasks' => WorkerTask::latest()->limit(10)->get(),
+            'clients' => \App\Models\Client::count(),
+            'sites' => \App\Models\Site::count(),
             'workerSecretSet' => strlen((string) config('worker.secret')) >= 32,
         ]);
     }

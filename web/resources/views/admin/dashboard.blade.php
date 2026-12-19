@@ -24,6 +24,11 @@
             </p>
         </section>
         <section class="card">
+            <span class="label">Klienci / strony</span>
+            <span class="big">{{ $clients }} / {{ $sites }}</span>
+            <a href="{{ route('admin.clients.index') }}">{{ $clients ? 'Zobacz klientów' : 'Dodaj pierwszego klienta' }}</a>
+        </section>
+        <section class="card">
             <span class="label">Zadania w kolejce</span>
             <span class="big">{{ $queued }}</span>
         </section>
@@ -36,7 +41,7 @@
     <section class="card">
         <h2>Ostatnie zadania</h2>
         @if ($tasks->isEmpty())
-            <p class="muted">Brak zadań. Pojawią się, gdy dodamy klientów i strony.</p>
+            <p class="muted">Brak zadań. Dodaj klienta i stronę, potem kliknij „Sprawdź teraz”.</p>
         @else
             <div class="table-box">
                 <table class="t">
@@ -54,8 +59,7 @@
                             <td class="mono">{{ $task->type }}</td>
                             <td>{{ $task->site_alias }}</td>
                             <td>
-                                @php($kind = ['done' => 'ok', 'failed' => 'bad'][$task->status] ?? 'warn')
-                                <span class="chip {{ $kind }}">{{ ['queued' => 'w kolejce', 'leased' => 'w toku', 'done' => 'gotowe', 'failed' => 'błąd'][$task->status] ?? $task->status }}</span>
+                                @include('partials.task-status')
                             </td>
                             <td class="mono">{{ $task->error ?? ($task->result ? json_encode($task->result, JSON_UNESCAPED_UNICODE) : '—') }}</td>
                         </tr>

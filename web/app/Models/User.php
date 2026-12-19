@@ -28,6 +28,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function client(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

@@ -13,8 +13,13 @@
         </section>
     @elseif (! $confirmed)
         <section class="card">
-            <h2>1. Zeskanuj kod aplikacją</h2>
+            <h2>1. Dodaj konto w aplikacji</h2>
+            <p>Na tym telefonie: kliknij przycisk, aplikacja sama doda konto.</p>
+            <p><a class="btn primary" href="{{ $otpUrl }}">Otwórz w aplikacji</a></p>
+            <p>Na komputerze: zeskanuj kod telefonem.</p>
             <div class="qr">{!! $qr !!}</div>
+            <p>Albo wpisz ręcznie klucz (typ: oparty na czasie):</p>
+            <pre class="codes key">{{ $manualKey }}</pre>
             <h2>2. Wpisz kod z aplikacji</h2>
             <form method="POST" action="{{ route('two-factor.confirm') }}" class="stack" style="max-width:320px">
                 @csrf

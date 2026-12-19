@@ -13,10 +13,14 @@ class TwoFactorController
     {
         $user = $request->user();
 
+        $pending = $user->two_factor_secret !== null && ! $user->hasConfirmedTwoFactor();
+
         return view('admin.two-factor', [
             'enabled' => $user->two_factor_secret !== null,
             'confirmed' => $user->hasConfirmedTwoFactor(),
-            'qr' => $user->two_factor_secret !== null && ! $user->hasConfirmedTwoFactor() ? $user->twoFactorQrCodeSvg() : null,
+            'qr' => $pending ? $user->twoFactorQrCodeSvg() : null,
+            'otpUrl' => $pending ? $user->twoFactorQrCodeUrl() : null,
+            'manualKey' => $pending ? trim(chunk_split(decrypt($user->two_factor_secret), 4, ' ')) : null,
             // Recovery codes are shown once: right after confirming 2FA or regenerating them.
             'recoveryCodes' => $user->hasConfirmedTwoFactor()
                 && (session('show-recovery') || session('status') === 'two-factor-authentication-confirmed')

@@ -64,7 +64,9 @@ class AdminAccessTest extends TestCase
         $this->post('/user/two-factor-authentication')->assertRedirect();
         $admin->refresh();
         $this->assertNotNull($admin->two_factor_secret);
-        $this->get('/admin/bezpieczenstwo')->assertOk()->assertSee('<svg', false);
+        $this->get('/admin/bezpieczenstwo')->assertOk()->assertSee('<svg', false)
+            ->assertSee('href="otpauth://totp/', false)
+            ->assertSee(substr(decrypt($admin->two_factor_secret), 0, 4));
 
         $code = (new Google2FA)->getCurrentOtp(decrypt($admin->two_factor_secret));
         $this->post('/user/confirmed-two-factor-authentication', ['code' => $code])->assertRedirect();
