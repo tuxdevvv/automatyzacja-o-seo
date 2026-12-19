@@ -1,7 +1,7 @@
 # Kopalnia Stron: automatyzacja SEO
 
 Panel (Laravel 13, PHP 8.3) na Getspace w `web/`, worker (Python) na serwerze domowym w `worker/`,
-wspólne kontrakty JSON w `contracts/`, Docker i skrypty w `infra/`. Plan i stan: `docs/PLAN.md`.
+wspólne kontrakty JSON w `contracts/`, Docker i skrypty w `infra/`. Plan i stan: `docs/PLAN.md`, notatka przekazania (co jest na serwerze, co dalej): `docs/STAN.md`.
 
 ## Komendy
 - `make test` – testy obu części w kontenerach (bramka etapu)
